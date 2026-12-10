@@ -1,0 +1,399 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% Compilar dos veces con pdflatex desde esta carpeta.
+% Guion en un PDF aparte (PowerShell):
+% pdflatex -jobname=guion-np-protopnet '\def\GuionOral{1}\input{presentation.tex}'
+
+\usetheme{Darmstadt}
+\definecolor{prototypePurple}{HTML}{7952A3}
+\definecolor{comparisonOrange}{HTML}{BD6014}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,booktabs,tabularx,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\setbeamerfont{frametitle}{size=\Large}
+\setbeamerfont{title}{size=\LARGE}
+\setbeamerfont{subtitle}{size=\normalsize}
+\setbeamerfont{institute}{size=\normalsize}
+\setbeamercolor{author in head/foot}{fg=white,bg=structure.fg}
+\setbeamercolor{date in head/foot}{fg=white,bg=structure.fg}
+\setbeamercolor{block title}{fg=white,bg=structure.fg}
+\setbeamercolor{block body}{fg=black,bg=structure.fg!7}
+
+\setbeamertemplate{footline}{%
+  \leavevmode
+  \hbox{%
+    \begin{beamercolorbox}[
+      wd=.85\paperwidth,ht=2.6ex,dp=1.1ex,leftskip=9mm
+    ]{author in head/foot}%
+      \usebeamerfont{author in head/foot}%
+      \insertshortauthor\hspace{1em}\insertsectionhead
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[
+      wd=.15\paperwidth,ht=2.6ex,dp=1.1ex,center
+    ]{date in head/foot}%
+      \usebeamerfont{date in head/foot}%
+      \insertframenumber\,/\,\inserttotalframenumber
+    \end{beamercolorbox}%
+  }%
+}
+
+\tikzset{
+  stage/.style={draw=black!35,fill=black!4,rounded corners=2pt,
+    text width=29mm,align=center,minimum height=28mm,inner sep=2pt,
+    font=\footnotesize},
+  prototype stage/.style={stage,draw=prototypePurple,fill=prototypePurple!9},
+  flow/.style={-{Stealth[length=2mm]},thick,draw=black!55}
+}
+
+\newcommand{\articlelink}[1]{%
+  \href{https://doi.org/10.1109/ACCESS.2021.3064838}{#1}}
+\newcommand{\fuente}[1]{%
+  \par\vspace{2mm}{\scriptsize\color{black!65}#1\par}}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+\ifdefined\GuionOral
+  \setbeameroption{show only notes}
+\else
+  \setbeameroption{hide notes}
+\fi
+
+\title[NP-ProtoPNet]{These do not Look Like Those}
+\subtitle[An Interpretable Deep Learning Model for Image Recognition]{%
+  An Interpretable Deep Learning Model for Image Recognition\\[1mm]
+  {\small Un modelo interpretable de aprendizaje profundo para el reconocimiento de imágenes}\\[1.5mm]
+  Gurmail Singh y Kin-Choong Yow \texorpdfstring{\quad}{ } \textit{IEEE Access}, 2021}
+\author[D. Benasco Sánchez, G. Sánchez Carmona y J. E. Vega Ortiz]{%
+  Damián Benasco Sánchez, Germán Sánchez Carmona\texorpdfstring{\\}{ }%
+  y Jorge Enrique Vega Ortiz}
+\institute{Universidad Politécnica de Madrid\\[1mm]
+  Máster Universitario en Inteligencia Artificial\\[1mm]
+  Inteligencia Artificial Explicable}
+\date{}
+\titlegraphic{%
+  {\small \textbf{NP-ProtoPNet} · Negative-Positive Prototypical Part Network\par}
+  \fuente{\articlelink{\textit{IEEE Access}, vol.\ 9, pp.\ 41482--41493.
+    DOI 10.1109/ACCESS.2021.3064838.}}}
+\setbeamertemplate{title page}{%
+  \centering
+  \usebeamertemplate{title}
+  \vspace{2mm}
+  \usebeamertemplate{author}
+  \usebeamertemplate{institute}
+  \vspace{2mm}
+  \usebeamertemplate{titlegraphic}}
+\hypersetup{
+  pdfauthor={Damián Benasco Sánchez, Germán Sánchez Carmona y Jorge Enrique Vega Ortiz},
+  pdftitle={These do not Look Like Those: An Interpretable Deep Learning Model for Image Recognition}
+}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+
+  \note{
+    \textbf{0:00--0:20 (20 s)}\par\medskip
+    ¿Podemos ver qué comparaciones llevan a una red neuronal a elegir una
+    clase? Singh y Yow proponen NP-ProtoPNet para responder a esta pregunta
+    y lo evalúan con radiografías de tórax.
+  }
+\end{frame}
+
+\section[Motivación]{Motivación}
+
+\begin{frame}{De caja negra a razonamiento por ejemplos}
+  \centering ¿Qué regiones de una radiografía sustentan la predicción?
+
+  \vspace{2mm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.48\textwidth}
+      \setbeamercolor{block title}{fg=white,bg=comparisonOrange}
+      \setbeamercolor{block body}{fg=black,bg=comparisonOrange!9}
+      \begin{block}{ProtoPNet (2019)}
+        \small\textbf{«Esto se parece a aquello»}\par\smallskip
+        Compara regiones con prototipos aprendidos. En el ajuste final, los
+        pesos de otras clases tienden a cero.
+      \end{block}
+    \end{column}
+    \begin{column}{.48\textwidth}
+      \setbeamercolor{block title}{fg=white,bg=prototypePurple}
+      \setbeamercolor{block body}{fg=black,bg=prototypePurple!9}
+      \begin{block}{NP-ProtoPNet (2021)}
+        \small\textbf{«Esto no se parece a aquello»}\par\smallskip
+        Mantiene pesos negativos para prototipos de otras clases.
+      \end{block}
+    \end{column}
+  \end{columns}
+
+  \vspace{2mm}
+  \begin{beamercolorbox}[sep=2mm,center,rounded=true]{block body}
+    \small \textbf{Interpretabilidad por diseño.}
+    Las comparaciones forman parte del cálculo de la predicción.
+  \end{beamercolorbox}
+  \fuente{Chen et al., \textit{This Looks Like That}, NeurIPS 2019.
+    \articlelink{Singh y Yow, 2021, seccs.\ I--III y IV.A--B.}}
+
+  \note{
+    \textbf{0:20--1:00 (40 s)}\par\medskip
+    Un prototipo representa una región característica de una clase en el
+    espacio latente. ProtoPNet usa esas comparaciones y tiende a reducir
+    hacia cero los pesos de otras clases en el ajuste final.
+    NP-ProtoPNet los mantiene negativos. Para cada clase, el parecido con
+    sus prototipos suma y el parecido con los ajenos penaliza. Si una región
+    se parece poco a un prototipo ajeno, esa penalización es pequeña.
+  }
+\end{frame}
+
+\section[Método]{Arquitectura y entrenamiento}
+
+\begin{frame}{Arquitectura de NP-ProtoPNet}
+  \centering
+  \begin{tikzpicture}[node distance=4mm]
+    \node[stage] (input) {\textbf{Entrada}\\[1mm]
+      Radiografía frontal\\de tórax\\\(224\times224\) píxeles};
+    \node[stage,right=of input] (cnn) {\textbf{CNN base}\\[1mm]
+      Preentrenada\\en ImageNet\\Mapa \(7\times7\times D\)};
+    \node[prototype stage,right=of cnn] (pool) {\textbf{Capa de prototipos}\\[1mm]
+      30 prototipos\\10 por clase\\Máxima similitud\\por prototipo};
+    \node[stage,right=of pool] (classifier) {\textbf{Clasificador}\\[1mm]
+      Pesos fijos \(+1\) y \(-1\)\\3 logits\\Gana el mayor};
+    \draw[flow] (input) -- (cnn);
+    \draw[flow] (cnn) -- (pool);
+    \draw[flow] (pool) -- (classifier);
+  \end{tikzpicture}
+
+  \par\vspace{5mm}
+  \begin{beamercolorbox}[sep=2mm,center,rounded=true]{block body}
+    \textbf{Logit de una clase}
+    \quad \(=\) \quad Similitudes propias \(\;-\;\) similitudes ajenas
+  \end{beamercolorbox}
+  \fuente{\articlelink{Esquema basado en Singh y Yow, 2021, secc.\ IV.A y fig.\ 2.
+    Logits según secc.\ V.}}
+
+  \note{
+    \textbf{1:00--1:50 (50 s)}\par\medskip
+    La CNN convierte la radiografía en un mapa de siete por siete posiciones.
+    Cada prototipo se compara con todas ellas. Cuanto menor es la distancia
+    en ese espacio, mayor es la similitud. De las cuarenta y nueve
+    comparaciones solo se conserva la mejor. Hay diez prototipos para cada
+    clase: COVID-19, Normal y Neumonía.
+    El clasificador usa pesos fijos de más uno para los propios y menos uno
+    para los ajenos. Gana la clase cuyo logit sea mayor.\par\medskip
+    \textbf{Para preguntas.} Los prototipos tienen tamaño \(1\times1\times D\).
+    La distancia euclídea se transforma en similitud y se aplica un máximo
+    global. La capa final carece de sesgo y softmax convierte los logits
+    en probabilidades.
+  }
+\end{frame}
+
+\begin{frame}{Aprender prototipos que puedan visualizarse}
+  \begin{block}{1. Aprender la CNN y los prototipos con el clasificador fijo}
+    \small
+    {\centering
+      \(\mathcal L=\mathcal L_{\mathrm{CE}}+0{,}8\,\mathrm{Clst}+0{,}8\,\mathrm{Sep}\)\par}
+    \begin{itemize}
+      \setlength{\itemsep}{1mm}
+      \item \textbf{Entropía cruzada} \(\to\) acertar la clase.
+      \item \textbf{Agrupamiento} \(\to\) acercar regiones a prototipos propios.
+      \item \textbf{Separación} \(\to\) alejarlas de prototipos ajenos.
+    \end{itemize}
+  \end{block}
+
+  \begin{block}{2. Proyectar sobre ejemplos de entrenamiento}
+    \small Cada prototipo se sustituye por la región latente más cercana de su clase.
+  \end{block}
+  \fuente{\articlelink{Singh y Yow, 2021, seccs.\ IV.B--C, ecs.\ (1)--(4).}}
+
+  \note{
+    \textbf{1:50--2:35 (45 s)}\par\medskip
+    El clasificador queda fijo mientras se entrenan la CNN y los prototipos.
+    La pérdida premia acertar la clase, tener alguna región cerca de un
+    prototipo propio y separar las regiones de los prototipos ajenos.
+    Los dos términos que actúan sobre las distancias se ponderan por igual.
+    Después, cada prototipo se sustituye por el vector más cercano de una
+    radiografía de entrenamiento de su clase. Así podemos mostrar el ejemplo
+    del que procede.
+    \par\medskip
+    \textbf{Para preguntas.} La proyección selecciona el vector mediante un
+    \(\argmin\). Para visualizarlo se reescala el mapa de activación y se
+    encierran en un rectángulo los píxeles a partir del percentil 93.
+  }
+\end{frame}
+
+\section[Evaluación]{Ejemplo y resultados}
+
+\begin{frame}{¿Cómo se explica una predicción?}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.65\textwidth}
+      \centering
+      % Fig. 3, p. 5 del PDF. El recorte conserva todas las comparaciones.
+      \includegraphics[width=\linewidth]{figures/np-protopnet-figura-3.png}
+    \end{column}
+    \begin{column}{.33\textwidth}
+      \small
+      \textbf{Logits}\par\smallskip
+      {\renewcommand{\arraystretch}{1.15}
+      \begin{tabularx}{\linewidth}{@{}Xr@{}}
+        \toprule
+        \textcolor{prototypePurple}{\textbf{COVID-19}} & \(\mathbf{+0{,}218}\)\\
+        Normal & \(-0{,}273\)\\
+        Neumonía & \(-0{,}257\)\\
+        \bottomrule
+      \end{tabularx}\par}
+      \vspace{2mm}
+      \begin{beamercolorbox}[sep=2mm,center,rounded=true]{block body}
+        \small \textbf{Predicción COVID-19}
+      \end{beamercolorbox}
+      \smallskip
+      {\footnotesize La primera comparación aporta \(+0{,}026534\)
+        al logit de COVID-19.\par}
+    \end{column}
+  \end{columns}
+  \fuente{\articlelink{Singh y Yow, 2021, fig.\ 3 (recorte, CC BY 4.0)
+    y logits de la secc.\ V. Modelo con VGG-19.}}
+
+  \note{
+    \textbf{2:35--3:30 (55 s)}\par\medskip
+    [Señalar la primera fila.] Aquí vemos la región de la radiografía de
+    test, el prototipo con el que se compara y la imagen de entrenamiento
+    de la que procede. En esa fila, la similitud es de unas 26 milésimas y
+    se suma al logit de COVID-19. Las comparaciones con prototipos de Normal
+    y Neumonía restan. Al combinar
+    las treinta similitudes, COVID-19 obtiene el mayor logit. La figura
+    permite seguir cada paso desde la región de la imagen hasta su
+    contribución numérica.\par\medskip
+    \textbf{Para preguntas.} Los logits \(0{,}217986\), \(-0{,}272686\)
+    y \(-0{,}257396\) se reproducen con el vector \(a\) y la matriz
+    de pesos de la secc.\ V. El recorte omite el total de la figura
+    (\(0{,}231962\)), que difiere del valor obtenido con el vector publicado.
+  }
+\end{frame}
+
+\begin{frame}{Mejora de exactitud frente a ProtoPNet}
+  \small
+  \textbf{872 radiografías de test}
+  (248 COVID-19, 234 Normal y 390 Neumonía).
+
+  \vspace{3mm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.67\textwidth}
+      \renewcommand{\arraystretch}{1.14}
+      \setlength{\tabcolsep}{4pt}
+      \begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+        \toprule
+        \textbf{Red base}
+          & \textcolor{prototypePurple}{\textbf{NP-ProtoPNet}}
+          & \textcolor{comparisonOrange}{\textbf{ProtoPNet}}
+          & \textbf{CNN sola}\\
+        \midrule
+        VGG-16       & 84,63 & 79,73 & 82,45\\
+        VGG-19       & \textcolor{prototypePurple}{\textbf{88,99}} & 81,78 & 82,68\\
+        ResNet-34    & 84,29 & 82,90 & 84,89\\
+        ResNet-152   & 86,40 & 83,60 & 88,03\\
+        DenseNet-121 & 86,47 & 85,90 & 88,41\\
+        DenseNet-161 & 87,04 & 86,58 & 88,42\\
+        \bottomrule
+      \end{tabularx}
+      \par\smallskip
+      {\footnotesize Exactitud global (\%), valores centrales.\par}
+    \end{column}
+    \begin{column}{.30\textwidth}
+      \begin{beamercolorbox}[sep=2mm,rounded=true]{block body}
+        \footnotesize \textbf{6 de 6 frente a ProtoPNet}\par
+        \textcolor{prototypePurple}{+7,21 puntos porcentuales con VGG-19.}
+      \end{beamercolorbox}
+      \vspace{2mm}
+      \begin{beamercolorbox}[sep=2mm,rounded=true]{block body}
+        \footnotesize \textbf{2 de 6 frente a la CNN sola}\par
+        Mejora con ambas VGG.
+      \end{beamercolorbox}
+    \end{column}
+  \end{columns}
+  \fuente{\articlelink{Singh y Yow, 2021, seccs.\ IV y VII--IX, tabla 1.}}
+
+  \note{
+    \textbf{3:30--4:25 (55 s)}\par\medskip
+    La tabla muestra el porcentaje de radiografías bien clasificadas.
+    Hay dos comparaciones. Frente a ProtoPNet, el modelo mejora con las
+    seis redes base. [Señalar VGG-19.] Su mejor resultado es un 88,99 por
+    ciento, 7,21 puntos porcentuales por encima de ProtoPNet con esa misma
+    red. Frente a las CNN sin prototipos, mejora con las dos VGG y queda
+    por debajo con las otras cuatro. La ventaja depende del modelo
+    con el que se compare.\par\medskip
+    \textbf{Para preguntas.} El artículo indica 500 épocas y muestra
+    las primeras 200 en las curvas.
+    La mayor diferencia desfavorable frente a la CNN sola es de 1,94
+    puntos porcentuales con DenseNet-121.
+  }
+\end{frame}
+
+\section[Discusión]{Análisis crítico y conclusiones}
+
+\begin{frame}{Nuestra revisión del artículo}
+  \begin{enumerate}
+    \setlength{\itemsep}{4mm}
+    \item \textbf{Posible fuga de datos.}
+      ¿Pudieron quedar copias de una radiografía de COVID-19 en entrenamiento y test?
+    \item \textbf{Pesos negativos.}
+      Con similitudes fijas, gana la clase con la mayor suma propia.
+      Los pesos pueden influir en lo que aprende la red.
+    \item \textbf{Ablación y validación pendientes.}
+      Falta aislar el efecto de cada cambio y comprobar la generalización
+      y la relevancia clínica de los prototipos.
+  \end{enumerate}
+  \fuente{\articlelink{Análisis propio a partir de Singh y Yow, 2021,
+    seccs.\ IV.A--C, V y VIII.}}
+
+  \note{
+    \textbf{4:25--5:40 (75 s)}\par\medskip
+    Como revisores, vemos tres puntos. Primero, el artículo duplica las
+    radiografías de COVID antes de describir la partición. Si una copia
+    termina en entrenamiento y otra en test, la exactitud puede quedar
+    inflada. El artículo deja sin aclarar si pasó.
+
+    Segundo, al restar las similitudes ajenas, el logit equivale al doble
+    de la suma propia menos un término común a todas las clases. Con las
+    mismas similitudes, gana la misma clase. Durante el entrenamiento,
+    esos pesos pueden cambiar lo que aprende la red.
+
+    Tercero, los autores cambian varios componentes a la vez. Para saber
+    cuál aporta la mejora pediríamos una ablación, cambiando un componente
+    cada vez. También pediríamos una evaluación con datos externos y una
+    revisión clínica de las regiones que destacan los prototipos.\par\medskip
+    \textbf{Para preguntas.} Si \(S_k\) suma las similitudes de la clase
+    \(k\) y \(T=\sum_j S_j\), entonces \(L_k=2S_k-T\) y
+    \(\argmax_k L_k=\argmax_k S_k\). Softmax conserva el factor de escala,
+    \(\operatorname{softmax}(L)=\operatorname{softmax}(2S)\).
+  }
+\end{frame}
+
+\begin{frame}{¿Qué aporta el paper?}
+  \begin{itemize}
+    \setlength{\itemsep}{3mm}
+    \item \textbf{Predicción rastreable} hasta las comparaciones con prototipos.
+    \item \textbf{Mayor exactitud} que ProtoPNet en las seis redes del estudio.
+    \item \textbf{Validación externa y clínica} todavía pendiente.
+  \end{itemize}
+
+  \fuente{\articlelink{Singh y Yow, 2021, secc.\ X y tabla 1.}
+    Valoración crítica propia.}
+
+  \note{
+    \textbf{5:40--6:05 (25 s)}\par\medskip
+    La aportación es poder seguir la decisión desde la radiografía hasta
+    sus prototipos, con mejor exactitud que ProtoPNet en este experimento.
+    Como revisores, la pregunta que dejamos abierta es si la mejora se
+    mantiene en otros datos y si las regiones son clínicamente relevantes.
+    Muchas gracias.
+  }
+\end{frame}
+
+\end{document}
