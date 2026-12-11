@@ -15,6 +15,7 @@
 \usetikzlibrary{arrows.meta,positioning}
 
 \setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{mini frames}{}
 \setbeamertemplate{itemize items}[circle]
 \setbeamersize{text margin left=9mm,text margin right=9mm}
 \setbeamerfont{frametitle}{size=\Large}
@@ -68,19 +69,17 @@
 \title[NP-ProtoPNet]{These do not Look Like Those}
 \subtitle[An Interpretable Deep Learning Model for Image Recognition]{%
   An Interpretable Deep Learning Model for Image Recognition\\[1mm]
-  {\small Un modelo interpretable de aprendizaje profundo para el reconocimiento de imágenes}\\[1.5mm]
   Gurmail Singh y Kin-Choong Yow \texorpdfstring{\quad}{ } \textit{IEEE Access}, 2021}
 \author[D. Benasco Sánchez, G. Sánchez Carmona y J. E. Vega Ortiz]{%
   Damián Benasco Sánchez, Germán Sánchez Carmona\texorpdfstring{\\}{ }%
   y Jorge Enrique Vega Ortiz}
 \institute{Universidad Politécnica de Madrid\\[1mm]
-  Máster Universitario en Inteligencia Artificial\\[1mm]
-  Inteligencia Artificial Explicable}
+  IAx - Máster Universitario en Inteligencia Artificial\\[1mm]
+  }
 \date{}
 \titlegraphic{%
   {\small \textbf{NP-ProtoPNet} · Negative-Positive Prototypical Part Network\par}
-  \fuente{\articlelink{\textit{IEEE Access}, vol.\ 9, pp.\ 41482--41493.
-    DOI 10.1109/ACCESS.2021.3064838.}}}
+}
 \setbeamertemplate{title page}{%
   \centering
   \usebeamertemplate{title}
@@ -104,6 +103,8 @@
     ¿Podemos ver qué comparaciones llevan a una red neuronal a elegir una
     clase? Singh y Yow proponen NP-ProtoPNet para responder a esta pregunta
     y lo evalúan con radiografías de tórax.
+    \fuente{\articlelink{\textit{IEEE Access}, vol.\ 9, pp.\ 41482--41493.
+      DOI 10.1109/ACCESS.2021.3064838.}}
   }
 \end{frame}
 
@@ -138,8 +139,6 @@
     \small \textbf{Interpretabilidad por diseño.}
     Las comparaciones forman parte del cálculo de la predicción.
   \end{beamercolorbox}
-  \fuente{Chen et al., \textit{This Looks Like That}, NeurIPS 2019.
-    \articlelink{Singh y Yow, 2021, seccs.\ I--III y IV.A--B.}}
 
   \note{
     \textbf{0:20--1:00 (40 s)}\par\medskip
@@ -149,6 +148,8 @@
     NP-ProtoPNet los mantiene negativos. Para cada clase, el parecido con
     sus prototipos suma y el parecido con los ajenos penaliza. Si una región
     se parece poco a un prototipo ajeno, esa penalización es pequeña.
+    \fuente{Chen et al., \textit{This Looks Like That}, NeurIPS 2019.
+      \articlelink{Singh y Yow, 2021, seccs.\ I--III y IV.A--B.}}
   }
 \end{frame}
 
@@ -175,8 +176,6 @@
     \textbf{Logit de una clase}
     \quad \(=\) \quad Similitudes propias \(\;-\;\) similitudes ajenas
   \end{beamercolorbox}
-  \fuente{\articlelink{Esquema basado en Singh y Yow, 2021, secc.\ IV.A y fig.\ 2.
-    Logits según secc.\ V.}}
 
   \note{
     \textbf{1:00--1:50 (50 s)}\par\medskip
@@ -191,6 +190,8 @@
     La distancia euclídea se transforma en similitud y se aplica un máximo
     global. La capa final carece de sesgo y softmax convierte los logits
     en probabilidades.
+    \fuente{\articlelink{Esquema basado en Singh y Yow, 2021, secc.\ IV.A y fig.\ 2.
+      Logits según secc.\ V.}}
   }
 \end{frame}
 
@@ -210,7 +211,6 @@
   \begin{block}{2. Proyectar sobre ejemplos de entrenamiento}
     \small Cada prototipo se sustituye por la región latente más cercana de su clase.
   \end{block}
-  \fuente{\articlelink{Singh y Yow, 2021, seccs.\ IV.B--C, ecs.\ (1)--(4).}}
 
   \note{
     \textbf{1:50--2:35 (45 s)}\par\medskip
@@ -225,6 +225,7 @@
     \textbf{Para preguntas.} La proyección selecciona el vector mediante un
     \(\argmin\). Para visualizarlo se reescala el mapa de activación y se
     encierran en un rectángulo los píxeles a partir del percentil 93.
+    \fuente{\articlelink{Singh y Yow, 2021, seccs.\ IV.B--C, ecs.\ (1)--(4).}}
   }
 \end{frame}
 
@@ -257,8 +258,6 @@
         al logit de COVID-19.\par}
     \end{column}
   \end{columns}
-  \fuente{\articlelink{Singh y Yow, 2021, fig.\ 3 (recorte, CC BY 4.0)
-    y logits de la secc.\ V. Modelo con VGG-19.}}
 
   \note{
     \textbf{2:35--3:30 (55 s)}\par\medskip
@@ -274,6 +273,8 @@
     y \(-0{,}257396\) se reproducen con el vector \(a\) y la matriz
     de pesos de la secc.\ V. El recorte omite el total de la figura
     (\(0{,}231962\)), que difiere del valor obtenido con el vector publicado.
+    \fuente{\articlelink{Singh y Yow, 2021, fig.\ 3 (recorte, CC BY 4.0)
+      y logits de la secc.\ V. Modelo con VGG-19.}}
   }
 \end{frame}
 
@@ -317,7 +318,6 @@
       \end{beamercolorbox}
     \end{column}
   \end{columns}
-  \fuente{\articlelink{Singh y Yow, 2021, seccs.\ IV y VII--IX, tabla 1.}}
 
   \note{
     \textbf{3:30--4:25 (55 s)}\par\medskip
@@ -332,6 +332,7 @@
     las primeras 200 en las curvas.
     La mayor diferencia desfavorable frente a la CNN sola es de 1,94
     puntos porcentuales con DenseNet-121.
+    \fuente{\articlelink{Singh y Yow, 2021, seccs.\ IV y VII--IX, tabla 1.}}
   }
 \end{frame}
 
@@ -344,13 +345,17 @@
       ¿Pudieron quedar copias de una radiografía de COVID-19 en entrenamiento y test?
     \item \textbf{Pesos negativos.}
       Con similitudes fijas, gana la clase con la mayor suma propia.
-      Los pesos pueden influir en lo que aprende la red.
+      
+      \(S_k\) es la suma de similitudes de la clase \(k\) y \(T=\sum_j S_j\).
+      \[
+        \begin{aligned}
+          L_k &= S_k - \sum_{j\ne k} S_j \implies L_k &= 2S_k - T
+        \end{aligned}
+      \]
     \item \textbf{Ablación y validación pendientes.}
       Falta aislar el efecto de cada cambio y comprobar la generalización
       y la relevancia clínica de los prototipos.
   \end{enumerate}
-  \fuente{\articlelink{Análisis propio a partir de Singh y Yow, 2021,
-    seccs.\ IV.A--C, V y VIII.}}
 
   \note{
     \textbf{4:25--5:40 (75 s)}\par\medskip
@@ -372,6 +377,8 @@
     \(k\) y \(T=\sum_j S_j\), entonces \(L_k=2S_k-T\) y
     \(\argmax_k L_k=\argmax_k S_k\). Softmax conserva el factor de escala,
     \(\operatorname{softmax}(L)=\operatorname{softmax}(2S)\).
+    \fuente{\articlelink{Análisis propio a partir de Singh y Yow, 2021,
+      seccs.\ IV.A--C, V y VIII.}}
   }
 \end{frame}
 
@@ -383,9 +390,6 @@
     \item \textbf{Validación externa y clínica} todavía pendiente.
   \end{itemize}
 
-  \fuente{\articlelink{Singh y Yow, 2021, secc.\ X y tabla 1.}
-    Valoración crítica propia.}
-
   \note{
     \textbf{5:40--6:05 (25 s)}\par\medskip
     La aportación es poder seguir la decisión desde la radiografía hasta
@@ -393,6 +397,8 @@
     Como revisores, la pregunta que dejamos abierta es si la mejora se
     mantiene en otros datos y si las regiones son clínicamente relevantes.
     Muchas gracias.
+    \fuente{\articlelink{Singh y Yow, 2021, secc.\ X y tabla 1.}
+      Valoración crítica propia.}
   }
 \end{frame}
 
